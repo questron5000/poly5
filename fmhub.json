@@ -7,5 +7,6 @@
   "play": "https://questron5000.github.io/poly5/#play",
   "cheat": "https://questron5000.github.io/poly5/#playing",
   "image": "docs/card.png",
-  "color": "#F0A030"
+  "color": "#F0A030",
+  "verify": "hub-928d09f5"
 }
