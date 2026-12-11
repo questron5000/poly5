@@ -4,8 +4,10 @@
 import { Updater, OUR_LOADER } from "./fm1ota.js";
 import { productOf, logicalImage, sha256hex } from "./fm1pkg.js";
 
-const PKG = { file: "poly5-1.3.fwsc", version: "1.3", product: "FM-1_945",
-              sha256: "c8ccdac52467e3e7d7ed87afc18828b79a088f6ea7bbcddfed6ff6b98f57bdb1" };
+const PKG = { file: "poly5-1.4.fwsc", version: "1.4", product: "FM-1_9455012",
+              sha256: "f50975bec4ab0e471cc1758f0b03962ff82e2059e82c5dc164b7eaed3e948b06" };
+const OLD_POLY5 = "FM-1_945";      // POLY5 up to 1.3 answered with this (the hub has since given that range to another firmware)
+const isPoly5 = (t) => t === PKG.product || t === OLD_POLY5;
 const DEMO = new URLSearchParams(location.search).has("demo");   // the page without a device: for looking at it only
 const $ = (id) => document.getElementById(id);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -14,6 +16,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 function nameOf(text) {
   if (/^ota-/i.test(text)) return "an FM-1 in update mode";
   if (text === PKG.product) return "POLY5";
+  if (text === OLD_POLY5) return "an earlier POLY5";
   if (text === "FM-1_015") return "the official firmware V15";
   if (/^FM-1_0\d\d$/.test(text)) return "the official firmware";
   if (/^FM-1_99\d$/.test(text)) return "Dinghy";
@@ -147,10 +150,10 @@ async function connect() {
   out.textContent = ota ? "Your FM‑1 is waiting in update mode: Install will finish the update."
                         : "Your FM‑1 is ready. It is running " + nameOf(found.text) + ".";
   $("install-from").textContent = ota ? "An update is waiting to be finished." :
-    found.text === PKG.product ? "POLY5 is already on it. Installing again puts version " + PKG.version + " on it and keeps your patches." :
+    isPoly5(found.text) ? "POLY5 is already on it. Installing puts version " + PKG.version + " on it and keeps your patches." :
     "POLY5 will replace " + nameOf(found.text) + ". You can go back at any time.";
   if (ota) screen("update", "Connected: in update mode", "UPDATE MODE", "WAITING FOR THE INSTALL");
-  else if (found.text === PKG.product) screen("found", "Connected: POLY5");
+  else if (isPoly5(found.text)) screen("found", "Connected: POLY5");
   else { $("dev-other").textContent = found.text === "FM-1_015" ? "OFFICIAL V15" : found.text.replace("_", " "); screen("other", "Connected: " + nameOf(found.text)); }
   go.hidden = false;
 }

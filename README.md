@@ -34,12 +34,12 @@ The videos are made from the firmware itself: Dinghy's host mode renders the scr
 
 ## Installing
 
-The easy way: [install it from your browser](https://questron5000.github.io/poly5/install/) (Chrome or Edge). Or as a file: [poly5-1.3.fwsc](https://github.com/questron5000/poly5/releases/download/v1.3/poly5-1.3.fwsc) ([release notes](https://github.com/questron5000/poly5/releases/latest)). Connect the FM-1 by USB, then:
+The easy way: [install it from your browser](https://questron5000.github.io/poly5/install/) (Chrome or Edge). Or as a file: [poly5-1.4.fwsc](https://github.com/questron5000/poly5/releases/download/v1.4/poly5-1.4.fwsc) ([release notes](https://github.com/questron5000/poly5/releases/latest)). Connect the FM-1 by USB, then:
 
 ```sh
 curl -LO https://raw.githubusercontent.com/questron5000/poly5/main/dinghy/tools/fm1_install.py
 pip3 install mido python-rtmidi
-python3 fm1_install.py poly5-1.3.fwsc --yes
+python3 fm1_install.py poly5-1.4.fwsc --yes
 ```
 
 ### Your saves and other firmwares
@@ -59,7 +59,7 @@ python3 tools/fm1_install.py build/dinghy.fwsc --port FM-1 --yes
 APP=poly5 tests/run_host.sh tests/scripts/poly5.txt           # on your computer: sound as WAV, screens as PNG
 ```
 
-POLY5's package identity is **FM-1_945** (free in the FM-1 Firmware Hub's catalogue on 2026-11-19); installers and the hub tell it apart from Dinghy (FM-1_99N) by it. The update screen says POLY5.
+POLY5's package identity is **FM-1_9455012** (free in the FM-1 Firmware Hub's check on 2026-12-10; up to 1.3 it was FM-1_945, which another firmware's range has since covered); installers and the hub tell it apart from Dinghy (FM-1_99N) by it. The update screen says POLY5.
 
 Both FM-1 flash chips are supported, the Puya P25Q80 of older units and the UC25HQ80 of newer ones; the update loader refuses any other chip before it erases anything. Hold **OCT-** while switching on for the USB rescue. `dinghy/tests/run_tests.sh` runs the platform's tests (installer, update loader, flash maps, both chips).
 

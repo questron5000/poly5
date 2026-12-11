@@ -173,7 +173,7 @@
     <p class="eyebrow">Play it here</p>
     <h2>Try POLY5 in your browser</h2>
     <p class="lede" style="font-size:clamp(20px,2.3vw,26px)">This is the real firmware, the same code the FM&#8209;1 runs, compiled for your browser. Switch it on and play.</p>
-    <div class="p5" id="p5" data-wasm="site/play/poly5.wasm?v=781290bc" data-worklet="site/play/poly5-worklet.js?v=bdee7d7f"></div>
+    <div class="p5" id="p5" data-wasm="site/play/poly5.wasm?v=d9b2c236" data-worklet="site/play/poly5-worklet.js?v=bdee7d7f"></div>
     <div class="p5-help">
       <div><b>Play</b> click or tap the keys, or your keyboard: <span class="k">A</span> is C, <span class="k">W</span> <span class="k">S</span> <span class="k">E</span> <span class="k">D</span> &hellip; up to <span class="k">'</span>. A MIDI keyboard plays it too (Chrome, Edge).</div>
       <div><b>Knobs</b> drag up or down, or scroll over them.</div>
@@ -357,10 +357,10 @@
     <p class="note">Works in Chrome and Edge. Connect the FM&#8209;1 by USB, press Install, and the page does the rest.</p>
     <details class="build">
       <summary>From a terminal</summary>
-      <p>Download <a href="https://github.com/questron5000/poly5/releases/download/v1.3/poly5-1.3.fwsc">poly5-1.3.fwsc</a>, then in the folder it went to:</p>
+      <p>Download <a href="https://github.com/questron5000/poly5/releases/download/v1.4/poly5-1.4.fwsc">poly5-1.4.fwsc</a>, then in the folder it went to:</p>
 <pre><code>curl -LO https://raw.githubusercontent.com/questron5000/poly5/main/dinghy/tools/fm1_install.py
 pip3 install mido python-rtmidi
-python3 fm1_install.py poly5-1.3.fwsc --yes</code></pre>
+python3 fm1_install.py poly5-1.4.fwsc --yes</code></pre>
     </details>
     <details class="build">
       <summary>Build it yourself</summary>

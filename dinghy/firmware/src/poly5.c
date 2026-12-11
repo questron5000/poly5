@@ -78,7 +78,7 @@ typedef struct {
  * patch's 15 letters: FACTORY_NAME.) */
 #include "poly5_patches.h"
 #define NFACTORY (sizeof FACTORY / sizeof FACTORY[0])
-#define POLY5_VER "1.3"                        /* shown on the startup animation: raise it with every release */
+#define POLY5_VER "1.4"                        /* shown on the startup animation: raise it with every release */
 static volatile chan_t chan[NCH];
 /* LENGTH (KNOB 2 on PLAY): every synth's release, and its decay if it has one, this much longer or shorter than the
  * patch says: -100 .. 0 (as the patch) .. +100. Each stops at its own end (0, 100): some get there sooner */

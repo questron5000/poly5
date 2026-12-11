@@ -64,9 +64,11 @@ SCREEN_COLOUR = 0xF506              # POLY5's amber, #F0A030
 # the name's letters, one a synth, as the logo (poly5.c CH_RGB), RGB565
 SCREEN_COLOURS = [(r >> 3) << 11 | (g >> 2) << 5 | b >> 3 for r, g, b in
                   ((106, 168, 240), (240, 138, 112), (125, 212, 152), (240, 200, 112), (216, 144, 168))]
-PRODUCT = "FM-1_945"                # POLY5 (Dinghy was FM-1_99N). FM-1_9NN so the installers resume a cut-off install;
-                                    # 945 was free in thefirmwarehub.com/catalog.json on 2026-11-19 (940 and 943 are not)
-POLY5_ID = "FM-1_945"               # the FM-1 build always says this, dev or release: the version is on the screen
+PRODUCT = "FM-1_9455012"            # POLY5's own identity. It was FM-1_945 up to 1.3: free on 2026-11-19, but by 2026-12-10 the hub's
+                                    # check put it inside the range of another firmware (Bytemania). FM-1_9455012: "Free" there on
+                                    # 2026-12-10; long, with a part of its own, as the hub advises. The update loader keeps its
+                                    # ota-FM-1_900, so a cut-off install is still resumed by the installers.
+POLY5_ID = "FM-1_9455012"           # the FM-1 build always says this, dev or release: the version is on the screen
 VERSION = None                      # APP_VER for release builds
 
 
