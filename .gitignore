@@ -3,3 +3,7 @@ __pycache__/
 list.txt
 .claude/
 manual/voice/
+# the manual's videos: their own repository (questron5000/poly5-media)
+manual/videos/
+# clips made along the way
+/*.mp4

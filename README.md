@@ -14,7 +14,7 @@ The page's **Play it** section runs the real firmware: `dinghy/web/build.sh` com
 
 ## Video manual
 
-Eleven short chapters in [manual/videos](manual/videos), or all of them in one: [poly5-manual-full.mp4](manual/videos/poly5-manual-full.mp4).
+Eleven short chapters, or all of them in one: [poly5-manual-full.mp4](https://questron5000.github.io/poly5-media/poly5-manual-full.mp4). The videos live in their own repository, [poly5-media](https://github.com/questron5000/poly5-media), so this one stays small.
 
 | # | Chapter |
 | --- | --- |

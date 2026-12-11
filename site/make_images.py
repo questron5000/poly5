@@ -156,6 +156,11 @@ def fm1_panel(screen_png, out, lit_keys=()):
     im.save(out, optimize=True)
 
 
+# The manual's videos are not in this repository (they made it some 230 MB to copy): manual/videos is a repository
+# of its own, questron5000/poly5-media, served from here. After a render, commit and push in manual/videos too.
+MEDIA = "https://questron5000.github.io/poly5-media/"
+
+
 def bump_css():
     """index.html asks for site.css, every picture, poster and video by name?v=<hash of the file>, so a browser
     never shows an old copy after a change"""
@@ -164,13 +169,13 @@ def bump_css():
     cache = {}
     def tag(m):
         attr, path = m.group(1), m.group(2)
-        f = ROOT.parent / path
+        f = ROOT.parent / (path.replace(MEDIA, "manual/videos/") if path.startswith(MEDIA) else path)
         if not f.exists():
             return m.group(0)
         if path not in cache:
             cache[path] = hashlib.sha1(f.read_bytes()).hexdigest()[:8]
         return f'{attr}="{path}?v={cache[path]}"'
-    text = re.sub(r'(href|src|poster|data-src|data-poster|data-wasm|data-worklet)="((?:site|manual)/[^"?]+)(?:\?v=[^"]*)?"', tag, page.read_text())
+    text = re.sub(r'(href|src|poster|data-src|data-poster|data-wasm|data-worklet)="((?:site/|manual/|' + re.escape(MEDIA) + r')[^"?]+)(?:\?v=[^"]*)?"', tag, page.read_text())
     page.write_text(text)
     print("index.html:", len(cache), "files fingerprinted")
 
